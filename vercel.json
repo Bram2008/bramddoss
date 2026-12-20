@@ -2,39 +2,18 @@
   "version": 2,
   "public": true,
   "builds": [
-    {
-      "src": "mix.js",
-      "use": "@vercel/node"
-    },
-    {
-      "src": "ua.txt",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "proxy.txt",
-      "use": "@vercel/static"
-    }
+    { "src": "mix.js",     "use": "@vercel/node"   },
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "ua.txt",     "use": "@vercel/static" },
+    { "src": "proxy.txt",   "use": "@vercel/static" }
   ],
   "routes": [
-    {
-      "src": "/mix",
-      "dest": "/mix.js"
-    },
-    {
-      "src": "/mix.js",
-      "dest": "/mix.js"
-    },
-    {
-      "src": "/ua.txt",
-      "dest": "/ua.txt"
-    },
-    {
-      "src": "/bram.txt",
-      "dest": "/proxy.txt"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/mix.js"
-    }
+    { "src": "/",          "dest": "/index.html" },
+    { "src": "/index.html","dest": "/index.html" },
+    { "src": "/mix",       "dest": "/mix.js"      },
+    { "src": "/mix.js",    "dest": "/mix.js"      },
+    { "src": "/ua.txt",    "dest": "/ua.txt"      },
+    { "src": "/bram.txt",  "dest": "/proxy.txt"    },
+    { "src": "/(.*)",      "dest": "/mix.js"      }
   ]
 }
